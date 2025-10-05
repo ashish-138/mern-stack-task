@@ -40,20 +40,16 @@ A full-stack sample application built with Next.js 14, React 18, and MySQL that 
 ## Architecture & Data Flow
 ```
 +--------------------------------------------------------+
-� Next.js 14 (App Router)                               �
-�  +- Server Actions (src/actions)                       �
-�  �     � getProducts                                   �
-�  �     � createProduct / updateProduct / deleteProduct �
-�  +- Client Components (src/components, app/products)   �
-�  �     � Filter, SortBy, Pagination                    �
-�  �     � ProductTable, Formik-based forms             �
-�  +- Routing (app/products/*)                           �
+Next.js 14 (App Router)                               
+Server Actions (src/actions)                       
+getProducts                                   
+createProduct / updateProduct / deleteProduct 
+Client Components (src/components, app/products)   
+Filter, SortBy, Pagination                    
+ProductTable, Formik-based forms             
+Routing (app/products/*)                          
 +--------------------------------------------------------+
-               �
-               ?
         Kysely ORM + MySQL Dialect (src/db.ts)
-               �
-               ?
            MySQL Database
 ```
 - Filtering parameters are parsed in `app/products/page.tsx` and passed to `getProducts`.
