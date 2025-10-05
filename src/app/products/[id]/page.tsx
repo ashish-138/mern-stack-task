@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: { params: string }) {
   const { id } = params;
   const productArr: any = await getProduct(+id);
   const product = productArr[0];
+  const imageSrc = product.image_url || "/images/dummy.webp";
 
   return {
     title: product.name,
@@ -51,6 +52,7 @@ async function Product({
   const session = await getServerSession(authOptions);
 
   const product = productArr[0];
+  const imageSrc = product.image_url || "/images/dummy.webp";
   const brandsMap = await MapBrandIdsToName([
     ...new Set(JSON.parse(product.brands)),
   ]);
@@ -116,7 +118,7 @@ async function Product({
       <div className="flex gap-10 mb-12">
         <div>
           <Image
-            src={product.image_url}
+            src={imageSrc}
             width={400}
             height={300}
             alt="Product image"
@@ -139,7 +141,7 @@ async function Product({
           </p>
           <p className="flex flex-col ">
             Categories it belongs to:
-            {productCategories.get(product.id).map((category, i) => {
+            {(productCategories.get(product.id) || []).map((category, i) => {
               return <span key={i}> - {category.name}</span>;
             })}
           </p>
@@ -259,3 +261,4 @@ export default Product;
               </div>
             </div>
 */
+
